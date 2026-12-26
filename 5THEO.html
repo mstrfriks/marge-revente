@@ -183,7 +183,7 @@ h2 + .fold{margin-top:0}
 #louer .label{display:block; margin:0 0 6px; font-size:13px; color:var(--muted)}
 #louer .field, #louer .sel{min-height:36px; width:100%; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--ground); color:var(--text)}
 
-#louer .top{display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); gap:24px 40px; align-items:center}
+#louer .top{display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); gap:24px 40px; align-items:start}
 #louer .set{display:flex; flex-direction:column; gap:14px}
 #louer .toggle{display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden}
 #louer .toggle button{flex:1; border:0; padding:8px 14px; min-height:40px; cursor:pointer; background:transparent}
@@ -227,6 +227,28 @@ h2 + .fold{margin-top:0}
   #louer th, #louer td{padding:10px 6px; font-size:13px}
   #louer th:first-child, #louer td:first-child{padding-left:12px} #louer th:last-child, #louer td:last-child{padding-right:12px}
 }
+
+/* Graphique : qui paie, et où va l'argent (deux barres à la même échelle) */
+.flow{max-width:620px; margin:26px auto 0; text-align:left; display:flex; flex-direction:column; gap:18px}
+.flow h3{margin:0 0 6px; font-size:13px; font-weight:500; color:var(--muted); display:flex; justify-content:space-between}
+.flow .bar{display:flex; gap:2px; height:26px}
+.flow .bar i{display:block; min-width:3px; flex-basis:0}
+.flow .bar i:first-child{border-radius:4px 0 0 4px} .flow .bar i:last-child{border-radius:0 4px 4px 0} .flow .bar i:only-child{border-radius:4px}
+.flow .bar i:hover{filter:brightness(1.15)}
+.flow ul{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px 12px; font-size:14px}
+.flow li b{font-weight:600; white-space:nowrap}
+.flow li button{border:1px solid var(--line); border-radius:8px; background:transparent; padding:5px 10px; min-height:36px; cursor:pointer}
+.flow li button:hover,.flow li button[aria-expanded=true]{border-color:var(--text)}
+.flow li button::after{content:' ▾'; color:var(--muted)} .flow li button[aria-expanded=true]::after{content:' ▴'}
+.flow .bar i[data-why]{cursor:pointer}
+.why{margin-top:12px; padding:4px 14px 12px; border-radius:8px; background:var(--ground)}
+.why dl{margin:0}
+.why dl > div{padding:9px 0; border-bottom:1px solid var(--line)}
+.why dt{display:flex; justify-content:space-between; gap:12px; font-weight:600}
+.why dt span:last-child{white-space:nowrap}
+.why dd{margin:0; font-size:13px; color:var(--muted)}
+.why .link{margin-top:10px; padding:4px 0; border:0; background:none; color:var(--butter); text-decoration:underline; cursor:pointer; font-size:13px}
+.flow .key{display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px}
 
 /* Impression : version claire, sans les commandes */
 @media print{
@@ -446,16 +468,16 @@ h2 + .fold{margin-top:0}
         <div class="rent"><input class="field" id="loyer" inputmode="numeric" autocomplete="off"><button type="button" id="toMax">Maximum légal</button></div>
         <p class="small" id="loyerNote" style="margin-top:6px"></p>
       </div>
-      <div class="rows" id="cash"></div>
     </div>
     <div class="hero" aria-live="polite">
       <p class="muted" id="hIntro"></p>
       <p class="big cond" id="hBig"></p>
       <p class="muted small" id="hNote"></p>
+      <div class="flow" id="flow"></div>
     </div>
   </div>
 
-  <details class="panel fold">
+  <details class="panel fold" id="feesFold">
     <summary>Voir et modifier les frais</summary>
     <div class="set" style="gap:20px">
       <div class="fees">
@@ -891,7 +913,7 @@ var FEES = [
   ['meubles', 'Meubles (si meublé)', 4000, '€ une fois', 0, 'Literie, cuisine équipée, etc.'],
   ['futur', 'Votre futur logement', 0, '€/mois', 0, 'En attente : loyer ou crédit.']
 ];
-var KEY = 'leducq-location';
+var KEY = 'leducq-location', why = null; // why = poste dont l'explication est ouverte
 function defaults(){ var s = { mode: 'vide', epoque: 'a', loyer: null, gestion: 0, tmi: 30, ans: Math.min(3, MAX_ANS), evo: 0 }; FEES.forEach(function (f) { s[f[0]] = f[2]; }); return s; }
 var st = defaults();
 try { var saved = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.keys(st).forEach(function (k) { if (k in saved) st[k] = saved[k]; }); } catch (e) {}
@@ -946,13 +968,36 @@ function render(){
 
   $('hIntro').textContent = 'Loué ' + (st.mode === 'vide' ? 'vide' : 'meublé') + ' ' + eur(L) + ' : ' + (m < 0 ? 'à payer de votre poche chaque mois' : 'il reste chaque mois');
   $('hBig').textContent = eur(Math.abs(m)); $('hBig').style.color = m < 0 ? 'var(--zero)' : 'var(--ok)';
-  $('hNote').textContent = 'En moyenne, la première année.' + (st.futur ? ' Avec votre futur logement, il faut sortir ' + eur(st.futur - m) + ' par mois.' : ' Votre futur logement n’est pas compté.');
+  $('hNote').textContent = 'En moyenne la première année, avec ' + String(12 - st.vacance).replace('.', ',') + ' mois de loyer sur 12.' + (st.futur ? ' Avec votre futur logement, il faut sortir ' + eur(st.futur - m) + ' par mois.' : ' Votre futur logement n’est pas compté.');
 
   var start = st.depart + (st.mode === 'meuble' ? st.meubles : 0);
-  rows('cash', [['Loyer reçu (' + String(12 - st.vacance).replace('.', ',') + ' mois sur 12)', eur(c.R / 12)],
-    ['Banque : prêts et assurance', eur(-MENSUALITE - st.assPret)],
-    ['Frais : taxe, copropriété, entretien', eur(-c.charges / 12)],
-    ['Impôt sur les loyers', eur(-c.impot / 12)]]);
+  // Les deux barres ont le même total : ce qui entre = ce qui sort
+  var inn = [['Le locataire', c.R / 12, '#2BA393']], out = [['Banque', MENSUALITE + st.assPret, '#4A8FD6', 'banque'], ['Frais', c.charges / 12, '#B98A1E', 'frais'], ['Impôt', c.impot / 12, '#A874CC', 'impot']];
+  if (m < 0) inn.push(['Vous', -m, '#E0704F']); else out.push(['Reste pour vous', m, '#2BA393']);
+  // Explication de chaque poste, ouverte au clic : [libellé, montant par mois, texte]
+  var f = c.f, WHY = {
+    banque: [['Vos deux prêts', MENSUALITE, 'La mensualité du Crédit Agricole, la même que vous louiez ou non.'], ['Assurance des prêts', st.assPret, 'Obligatoire. Elle vous couvre tous les deux.']],
+    frais: [['Copropriété, votre part', f.copro / 12, 'Syndic, assurance de l’immeuble, réparations : ' + String(st.nonRec).replace('.', ',') + ' % des charges. Le locataire paie le reste.'],
+      ['Taxe foncière', f.tf / 12, 'Elle reste à la charge du propriétaire' + (st.teom ? ', sauf les ordures ménagères que le locataire rembourse.' : '.')],
+      ['Entretien et réparations', f.entretien / 12, 'Chauffe-eau, plomberie, peinture. Une moyenne : rien certains mois, une grosse facture un autre.'],
+      ['Assurance propriétaire', f.pno / 12, 'Elle couvre l’appartement quand vous n’y habitez pas.'],
+      ['Gestion par agence', f.gestion / 12, 'L’agence encaisse les loyers et suit le locataire.'],
+      ['CFE', f.cfe / 12, 'Impôt local payé par les loueurs en meublé.'],
+      ['Comptable', f.compta / 12, 'Pour la déclaration en meublé au réel.']],
+    impot: [[c.reel ? 'Au réel' : 'Au forfait', c.impot / 12, (c.reel ? 'Calculé sur le loyer moins les frais, les intérêts et l’assurance du prêt' + (c.mode === 'meuble' ? ', et l’usure du logement' : '') + '.' : 'Calculé sur ' + (c.mode === 'meuble' ? '50' : '70') + ' % du loyer.') + ' Taux : ' + st.tmi + ' % d’impôt + ' + (c.mode === 'meuble' ? '18,6' : '17,2') + ' % de prélèvements sociaux.']]
+  };
+  function whyBox(k){
+    return '<div class="why" id="why"><dl>' + WHY[k].filter(function (w) { return k === 'impot' || w[1] >= 0.5; }).map(function (w) { return '<div><dt><span>' + w[0] + '</span><span>' + eur(w[1]) + '</span></dt><dd>' + w[2] + '</dd></div>'; }).join('') + '</dl>' + (k === 'frais' ? '<button type="button" class="link" id="editFees">Modifier ces montants</button>' : '') + '</div>';
+  }
+  $('flow').innerHTML = [['Qui paie', inn], ['Où va l’argent', out]].map(function (g) {
+    var parts = g[1].filter(function (p) { return p[1] >= 0.5; }), sum = parts.reduce(function (s, p) { return s + p[1]; }, 0);
+    return '<div><h3><span>' + g[0] + '</span><span>' + eur(sum) + ' par mois</span></h3><div class="bar" aria-hidden="true">' + parts.map(function (p) {
+      return '<i' + (p[3] ? ' data-why="' + p[3] + '"' : '') + ' style="flex-grow:' + p[1].toFixed(2) + '; background:' + p[2] + '" title="' + p[0] + ' : ' + eur(p[1]) + ' (' + Math.round(p[1] / sum * 100) + ' %)"></i>';
+    }).join('') + '</div><ul>' + g[1].filter(function (p) { return p[3] || p[1] >= 0.5; }).map(function (p) {
+      var t = '<span class="key" aria-hidden="true" style="background:' + p[2] + '"></span>' + p[0] + ' <b>' + eur(p[1]) + '</b>';
+      return '<li>' + (p[3] ? '<button type="button" data-why="' + p[3] + '" aria-expanded="' + (why === p[3]) + '">' + t + '</button>' : t) + '</li>';
+    }).join('') + '</ul>' + (g[1].some(function (p) { return p[3] && p[3] === why; }) ? whyBox(why) : '') + '</div>';
+  }).join('');
 
   // Vide et meublé, chacun avec son régime fiscal le plus avantageux
   var pair = [best('vide', 0), best('meuble', 0)], top = pair[0].cash >= pair[1].cash ? pair[0] : pair[1];
@@ -1004,6 +1049,12 @@ $('epoque').addEventListener('change', function () { st.epoque = this.value; ren
   el.addEventListener('focus', function () { el.value = x[0] === 'loyer' ? loyer(st.mode) : state.price; el.select(); });
   el.addEventListener('blur', render);
   el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
+});
+$('flow').addEventListener('click', function (e) {
+  if (e.target.id === 'editFees') { $('feesFold').open = true; $('feesFold').scrollIntoView({ block: 'start' }); $('f-copro').focus({ preventScroll: true }); return; }
+  var el = e.target.closest('[data-why]'); if (!el) return;
+  var k = el.dataset.why; why = why === k ? null : k; render();
+  var b = $('flow').querySelector('button[data-why="' + k + '"]'); if (b) b.focus({ preventScroll: true });
 });
 $('toMax').addEventListener('click', function () { st.loyer = null; render(); });
 $('reset').addEventListener('click', function () { st = defaults(); fillFees(); render(); });
