@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <title>À quel prix vendre Leducq</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500;700;800&family=Sofia+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏡</text></svg>">
 <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' fill='%230F2A2E'/><text x='90' y='125' font-size='100' text-anchor='middle'>🏡</text></svg>">
@@ -152,6 +154,80 @@ input[type=range]{width:100%; accent-color:var(--butter); height:28px; margin:0;
   .mini-status{margin-left:0; width:100%}
 }
 
+/* Blocs repliés */
+.fold > summary{cursor:pointer; font-weight:600; min-height:24px}
+.fold > summary:hover{color:var(--butter)}
+.fold[open] > summary{margin-bottom:16px}
+h2 + .fold{margin-top:0}
+
+/* Onglets */
+.tabs{display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:-12px}
+.tabs button{border:0; border-bottom:3px solid transparent; background:transparent; padding:8px 18px; min-height:44px; cursor:pointer; color:var(--muted); font-family:'Sofia Sans Condensed',sans-serif; font-size:20px; font-weight:700}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-selected=true]{color:var(--butter); border-bottom-color:var(--butter)}
+.pane{display:flex; flex-direction:column; gap:40px}
+.pane > *{min-width:0}
+.pane[hidden]{display:none}
+@media (max-width:760px){ .pane{gap:32px} .tabs button{flex:1} }
+
+/* Onglet Louer */
+#louer h2{font-size:28px; font-weight:700; line-height:1.1}
+#louer p{margin:0}
+#louer header{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px 24px}
+#louer header p{margin-top:8px; color:var(--muted)}
+#louer section{display:flex; flex-direction:column; gap:16px}
+#louer .panel{background:var(--panel); border-radius:12px; padding:20px}
+#louer .muted{color:var(--muted)} #louer .small{font-size:13px} #louer .tiny{font-size:12px}
+#louer .ghost{display:inline-block; background:transparent; border:1px solid var(--line); border-radius:8px; padding:10px 16px; min-height:44px; cursor:pointer; text-decoration:none; color:var(--text)}
+#louer .ghost:hover{border-color:var(--text)}
+#louer .label{display:block; margin:0 0 6px; font-size:13px; color:var(--muted)}
+#louer .field, #louer .sel{min-height:36px; width:100%; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--ground); color:var(--text)}
+
+#louer .top{display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); gap:24px 40px; align-items:center}
+#louer .set{display:flex; flex-direction:column; gap:14px}
+#louer .toggle{display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden}
+#louer .toggle button{flex:1; border:0; padding:8px 14px; min-height:40px; cursor:pointer; background:transparent}
+#louer .toggle button[aria-pressed=true]{background:var(--butter); color:var(--ground)}
+#louer .rent{display:flex; gap:8px; align-items:center}
+#louer .rent input{flex:1; min-width:0; font-family:'Sofia Sans Condensed',sans-serif; font-size:28px; font-weight:800; padding:2px 10px}
+#louer .rent button{border:1px solid var(--line); border-radius:8px; background:transparent; min-height:44px; padding:4px 12px; cursor:pointer; font-size:13px}
+#louer .rent button:hover{border-color:var(--text)}
+#louer .two{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+#louer .hero{text-align:center}
+#louer .hero .big{margin:8px 0 0; font-size:clamp(54px,6.4vw,84px); font-weight:800; line-height:.95}
+#louer .hero .sub{margin-top:12px; font-size:22px; font-weight:700; line-height:1.25}
+#louer .hero .small{margin:10px auto 0; max-width:54ch}
+
+#louer .rows{display:flex; flex-direction:column}
+#louer .rows > div{display:flex; justify-content:space-between; gap:16px; padding:9px 0; border-top:1px solid var(--line)}
+#louer .rows > div:first-child{border-top:0}
+#louer .rows b{white-space:nowrap; font-weight:600}
+#louer .rows .tot{font-size:17px; font-weight:600; border-top:2px solid var(--muted)}
+#louer .cols{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; align-items:start}
+#louer .fees{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 24px}
+#louer .fees .tiny{margin-top:4px}
+#louer .tag{display:inline-block; margin-left:6px; padding:0 7px; border-radius:9px; font-size:11px; line-height:17px; border:1px solid var(--part); color:var(--part)}
+#louer .tag.real{border-color:var(--ok); color:var(--ok)}
+#louer .scroll{overflow-x:auto; padding:0}
+#louer table{width:100%; border-collapse:collapse}
+#louer th, #louer td{padding:11px 16px; text-align:right; border-bottom:1px solid var(--line)}
+#louer tr:last-child td{border-bottom:0}
+#louer th{font-weight:500; font-size:13px; color:var(--muted)}
+#louer th:first-child, #louer td:first-child{text-align:left}
+#louer tr.best td{background:var(--sel)}
+#louer td b{white-space:nowrap}
+#louer .checks{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 32px}
+#louer .checks strong{display:block}
+#louer footer{border-top:1px solid var(--line); padding-top:20px; font-size:13px; color:var(--muted); max-width:78ch}
+@media (max-width:760px){
+  #louer .panel{padding:16px}
+  #louer .panel.scroll{padding:0}
+  #louer .top, #louer .cols, #louer .checks{grid-template-columns:minmax(0,1fr)}
+  #louer .fees{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px}
+  #louer th, #louer td{padding:10px 6px; font-size:13px}
+  #louer th:first-child, #louer td:first-child{padding-left:12px} #louer th:last-child, #louer td:last-child{padding-right:12px}
+}
+
 /* Impression : version claire, sans les commandes */
 @media print{
   :root{ --ground:#fff; --panel:#fff; --text:#16282B; --muted:#5A6B68; --line:#C9D4D1; --sel:#FBF1D2;
@@ -193,15 +269,20 @@ input[type=range]{width:100%; accent-color:var(--butter); height:28px; margin:0;
 
 <div class="wrap">
 
+  <div class="tabs noprint" role="tablist" aria-label="Vendre ou louer">
+    <button type="button" role="tab" id="tabVendre" aria-controls="vendre" aria-selected="true">Vendre</button>
+    <button type="button" role="tab" id="tabLouer" aria-controls="louer" aria-selected="false" tabindex="-1">Louer</button>
+  </div>
+
+  <div class="pane" id="vendre" role="tabpanel" aria-labelledby="tabVendre">
+
   <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px">
     <div>
       <h1 style="font-size: clamp(30px, 4vw, 46px); font-weight: 800; line-height: 1">À quel prix vendre Leducq</h1>
-      <p style="margin: 8px 0 0; color: var(--muted)">5 rue Théophile-Leducq, Pantin. Appartement de 54 m². Marge à la revente selon le prix et le mois, sur 36 mois.</p>
+      <p style="margin: 8px 0 0; color: var(--muted)">54 m² à Pantin. Choisissez un prix : la page calcule ce qu’il vous reste une fois le prêt remboursé.</p>
     </div>
     <div class="noprint" style="display: flex; flex-wrap: wrap; gap: 8px">
-      <button class="ghost" type="button" onclick="window.print()">Imprimer</button>
       <button class="ghost" type="button" id="btnCopy" onclick="copyLink()">Copier le lien</button>
-      <button class="ghost" type="button" onclick="exportCSV()">Exporter en CSV</button>
     </div>
   </header>
 
@@ -237,7 +318,6 @@ input[type=range]{width:100%; accent-color:var(--butter); height:28px; margin:0;
     <p id="heroNet" class="cond" style="margin: 12px 0 0; font-size: 24px; font-weight: 700">—</p>
     <div class="gauge-wrap">
       <div class="gauge" id="gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Part de l’apport récupérée"><div class="gauge-fill" id="gaugeFill"></div></div>
-      <div class="gauge-scale"><span>0 %</span><span id="gaugeMid">Apport 27 357 €</span><span>100 %</span></div>
     </div>
     <p class="muted" id="heroApport" style="margin: 8px 0 0; font-size: 13px">—</p>
   </section>
@@ -299,25 +379,13 @@ input[type=range]{width:100%; accent-color:var(--butter); height:28px; margin:0;
     </div>
   </div>
 
-  <details class="panel side">
+  <details class="panel side fold">
     <summary>Détail du calcul</summary>
     <p class="muted" id="sideVersus">—</p>
     <dl id="sideLines"></dl>
     <p id="sideTaxNote" style="margin: 16px 0 0; font-size: 13px; color: var(--muted)">—</p>
   </details>
 
-  <section style="display: flex; flex-direction: column; gap: 16px">
-    <h2>Mois par mois</h2>
-    <p class="muted noprint" style="margin: -8px 0 0; font-size: 13px">Cliquez sur une ligne pour choisir le mois de mise en vente.</p>
-    <div class="panel months-box" id="monthsBox" style="max-height: 420px; overflow: auto" tabindex="0" aria-label="Tableau mois par mois">
-      <table class="months">
-        <thead>
-          <tr><th scope="col">Mise en vente</th><th scope="col">Acte</th><th scope="col">Prêt restant à l’acte</th><th scope="col">Marge brute</th><th scope="col" id="netColLabel">Apport récupéré</th></tr>
-        </thead>
-        <tbody id="monthsBody"></tbody>
-      </table>
-    </div>
-  </section>
 
   <section class="grid-section" style="display: flex; flex-direction: column; gap: 16px">
     <h2>Selon le prix et le mois</h2>
@@ -335,9 +403,113 @@ input[type=range]{width:100%; accent-color:var(--butter); height:28px; margin:0;
     </div>
   </section>
 
+  <details class="panel side fold" id="monthsFold">
+    <summary>Mois par mois, sur 36 mois</summary>
+    <div class="noprint" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 16px; margin-bottom:12px"><p class="muted" style="font-size: 13px">Cliquez sur une ligne pour choisir le mois de mise en vente.</p><button class="ghost" type="button" onclick="exportCSV()">Exporter en CSV</button></div>
+    <div class="panel months-box" id="monthsBox" style="max-height: 420px; overflow: auto" tabindex="0" aria-label="Tableau mois par mois">
+      <table class="months">
+        <thead>
+          <tr><th scope="col">Mise en vente</th><th scope="col">Acte</th><th scope="col">Prêt restant à l’acte</th><th scope="col">Marge brute</th><th scope="col" id="netColLabel">Apport récupéré</th></tr>
+        </thead>
+        <tbody id="monthsBody"></tbody>
+      </table>
+    </div>
+  </details>
+
   <footer style="border-top: 1px solid var(--line); padding-top: 20px; font-size: 13px; color: var(--muted); max-width: 72ch">
+    <details class="fold"><summary>Sources et hypothèses</summary>
     Les calculs se font à la date de l’acte chez le notaire, c’est-à-dire au mois de mise en vente plus le délai choisi (recherche d’acheteur, puis environ 3 mois entre compromis et acte). Marge brute = prix net vendeur − prêt restant à l’acte. Apport = frais de notaire payés à l’achat : il est récupéré à hauteur de la marge brute, moins l'impôt sur la plus-value si le bien est loué (prix − coût total, taxé à 19 % d’IR + 17,2 % de prélèvements sociaux, avec abattement par année de détention dès la 6e ; surtaxe éventuelle au-delà de 50 000 € de plus-value non comptée). Prêt restant : tableaux d’amortissement Crédit Agricole des deux prêts, édités le 09/11/2026. Fiscalité à confirmer avec le notaire. Pas d’indemnités de remboursement anticipé (IRA) : le prêt est soldé à l’acte sans pénalité. Estimation de marché (330–370 k€) : ventes réelles DVF à moins de 400 m, appartements de 40 à 70 m², juillet 2024 à décembre 2025 (médiane 6 031 €/m²), recoupées avec RealAdvisor et Solvimo ; à confirmer par une estimation d’agence.
+    </details>
   </footer>
+
+  </div>
+
+  <div class="pane" id="louer" role="tabpanel" aria-labelledby="tabLouer" hidden>
+  <header>
+    <div>
+      <h1 style="font-size:clamp(30px,4vw,46px); font-weight:800; line-height:1">Combien coûte la location de Leducq</h1>
+      <p>2 pièces de 54 m² à Pantin. Prêt, frais et impôts compris.</p>
+    </div>
+  </header>
+
+  <div class="panel top">
+    <div class="set">
+      <div>
+        <span class="label" id="lMode">Type de location</span>
+        <div class="toggle" role="group" aria-labelledby="lMode">
+          <button type="button" data-mode="vide">Vide</button>
+          <button type="button" data-mode="meuble">Meublé</button>
+        </div>
+      </div>
+      <div>
+        <label class="label" for="loyer">Loyer mensuel hors charges</label>
+        <div class="rent"><input class="field" id="loyer" inputmode="numeric" autocomplete="off"><button type="button" id="toMax">Maximum légal</button></div>
+        <p class="small" id="loyerNote" style="margin-top:6px"></p>
+      </div>
+      <div class="rows" id="cash"></div>
+    </div>
+    <div class="hero" aria-live="polite">
+      <p class="muted" id="hIntro"></p>
+      <p class="big cond" id="hBig"></p>
+      <p class="muted small" id="hNote"></p>
+    </div>
+  </div>
+
+  <details class="panel fold">
+    <summary>Voir et modifier les frais</summary>
+    <div class="set" style="gap:20px">
+      <div class="fees">
+        <div><label class="label" for="epoque">Époque de l’immeuble</label><select class="sel" id="epoque"></select></div>
+        <div><label class="label" for="gestion">Gestion</label><select class="sel" id="gestion"><option value="0">En direct</option><option value="7">Agence 7 %</option><option value="10">Agence + impayés 10 %</option></select></div>
+        <div><label class="label" for="tmi">Tranche d’impôt</label><select class="sel" id="tmi"><option value="0">0 %</option><option value="11">11 %</option><option value="30">30 %</option><option value="41">41 %</option><option value="45">45 %</option></select></div>
+      </div>
+      <p class="muted small"><span class="tag" style="margin-left:0">estimé</span> : à remplacer quand vous aurez le vrai chiffre. Vos changements sont gardés dans ce navigateur.</p>
+      <div class="fees" id="fees"></div>
+      <div><button class="ghost" type="button" id="reset">Remettre les valeurs de départ</button></div>
+    </div>
+  </details>
+
+  <section>
+    <h2>Vide ou meublé ?</h2>
+    <div class="panel scroll"><table>
+      <thead><tr><th scope="col">Type</th><th scope="col">Loyer</th><th scope="col">Frais de départ</th><th scope="col">Par mois</th></tr></thead>
+      <tbody id="regimes"></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Louer d’abord, vendre ensuite ?</h2>
+    <div class="panel set">
+      <p class="cond" id="cmp" style="font-size:24px; font-weight:700; line-height:1.25" aria-live="polite"></p>
+      <p class="muted small" id="cmpNote" style="margin-top:-8px"></p>
+      <div class="fees">
+        <div><label class="label" for="prix">Prix de vente aujourd’hui</label><input class="field" id="prix" inputmode="numeric" autocomplete="off"></div>
+        <div><label class="label" for="ans">Durée de location</label><select class="sel" id="ans"></select></div>
+        <div><label class="label" for="evo">Évolution du prix</label><select class="sel" id="evo"><option value="-2">−2 % par an</option><option value="-1">−1 % par an</option><option value="0">Prix stable</option><option value="1">+1 % par an</option><option value="2">+2 % par an</option></select></div>
+      </div>
+      <details class="fold">
+        <summary>Voir le calcul</summary>
+        <div class="rows" id="sale"></div>
+        <p class="muted small" style="margin-top:12px">Comme si l’acte était signé aujourd’hui, puis à la fin de la location, avec un loyer constant.</p>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <h2>Avant de louer</h2>
+    <div class="panel"><ul class="checks">
+      <li><strong>Demander l’accord de la banque</strong><span class="muted">Le prêt a été accordé pour une résidence principale. Accord écrit du Crédit Agricole et de CAMCA.</span></li>
+      <li><strong>Penser à l’impôt de revente</strong><span class="muted">Une fois l’appartement loué, l’exonération de plus-value peut être perdue.</span></li>
+      <li><strong>Garder les preuves du loyer</strong><span class="muted">Surface habitable (pas Carrez) et époque de l’immeuble : elles fixent le loyer maximum.</span></li>
+      <li><strong>Appeler la mairie et le syndic</strong><span class="muted">Permis de louer selon la rue, règlement de copropriété. Vérifier aussi que le DPE (C) est encore valable.</span></li>
+    </ul></div>
+  </section>
+
+  <footer>
+    <details class="fold"><summary>Sources et hypothèses</summary>
+    Loyers : arrêté préfectoral IDF-2026-04-28-00032, Est Ensemble, secteur 308, 2 pièces. L’encadrement est prolongé jusqu’en novembre 2028. Un complément de loyer n’est possible que pour des caractéristiques exceptionnelles. Prêt : tableaux Crédit Agricole du 09/11/2026. Copropriété : charges réelles de l’exercice affichées par le syndic, cave comprise (1 734 € appelés). Impôts : prélèvements sociaux de 17,2 % en location vide et 18,6 % en meublé ; amortissement du meublé limité à 2,5 % et 10 000 € par an, selon le budget 2027 dont la publication reste à vérifier. L’avantage fiscal d’un éventuel déficit n’est pas compté. Estimations à faire confirmer par un comptable ou un notaire.
+    </details>
+  </footer>
+  </div>
 
 </div>
 
@@ -390,7 +562,7 @@ function apportLong(p, m, sc){
 }
 
 var MONTH_COLS = [0, 2, 4, 6, 8, 10, 12].filter(function (m) { return m <= MAX_MONTH; });
-var state = { scenario: 'habite', price: 350000, month: 0, delay: 4, agence: 4.5 };
+var state = { scenario: 'habite', price: 350000, month: 0, delay: 4, agence: 4.5, tab: 'vendre' };
 
 var sRange = document.getElementById('sRange');
 var sExact = document.getElementById('sExact');
@@ -476,6 +648,7 @@ sExact.addEventListener('keydown', function (e) { if (e.key === 'Enter') sExact.
 })();
 
 function render() {
+  if (state.tab === 'louer') { renderLouer(); syncUrl(); return; } // un seul onglet calculé à la fois
   var sc = state.scenario, p = state.price, mo = state.month, habite = sc === 'habite';
 
   sRange.value = p;
@@ -564,7 +737,11 @@ function renderHeat(p, mo, sc) {
     el.addEventListener('click', function () { setState({ month: +el.dataset.month }); });
   });
   heatTable.querySelectorAll('.cell').forEach(function (el) {
-    el.addEventListener('click', function () { setState({ price: +el.dataset.price, month: +el.dataset.month }); });
+    el.addEventListener('click', function () {
+      setState({ price: +el.dataset.price, month: +el.dataset.month });
+      var again = heatTable.querySelector('.cell[data-price="' + el.dataset.price + '"][data-month="' + el.dataset.month + '"]');
+      if (again) again.focus({ preventScroll: true });
+    });
   });
 }
 
@@ -572,7 +749,7 @@ function renderSide(p, mo, sc, habite) {
   var n = net(p, mo, sc), n0 = net(p, 0, sc), t = habite ? 0 : tax(p, mo), mg = marge(p, mo, sc);
   var pct = apportPct(p, mo, sc), gross = p - capital(mo);
 
-  document.getElementById('sideIntro').textContent = 'Vendu ' + eur(p) + (state.delay ? ', mis en vente en ' + monthLabel(mo) + ', acte en ' + monthLabel(acte(mo)) : ' en ' + monthLabel(mo)) + ' : marge brute (avant frais de notaire)';
+  document.getElementById('sideIntro').textContent = 'Marge brute, acte ' + (state.delay ? 'vers ' : 'en ') + monthLabel(acte(mo));
   var hero = document.getElementById('sideHero');
   hero.textContent = signed(gross);
   hero.style.color = gross < 0 ? 'var(--zero)' : 'var(--text)';
@@ -586,7 +763,6 @@ function renderSide(p, mo, sc, habite) {
   var gauge = document.getElementById('gauge');
   gauge.setAttribute('aria-valuenow', Math.round(pct * 100));
   gauge.setAttribute('aria-valuetext', apportLong(p, mo, sc));
-  document.getElementById('gaugeMid').textContent = 'Apport ' + eur(NOTAIRE);
 
   document.getElementById('heroApport').textContent = (habite ? '' : 'Après impôt sur la plus-value. ') + 'Apport = frais de notaire payés à l’achat.';
   document.getElementById('sideVersus').textContent = mo === 0 ? (state.delay ? 'En mettant en vente maintenant (acte vers ' + monthLabel(acte(0)) + ').' : 'En vendant maintenant.') : signed(n - n0) + ' par rapport à une mise en vente aujourd’hui.';
@@ -627,7 +803,7 @@ function renderMonths(p, mo, sc, habite) {
     tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(true); } });
   });
   // Faire défiler le tableau (et lui seul) jusqu'au mois choisi
-  if (mo !== lastScrolledMonth) {
+  if (mo !== lastScrolledMonth && monthsBox.clientHeight) {
     var row = body.querySelector('tr.sel');
     if (row) monthsBox.scrollTop = Math.max(0, row.offsetTop - monthsBox.clientHeight / 2 + row.offsetHeight / 2);
     lastScrolledMonth = mo;
@@ -648,6 +824,8 @@ function exportCSV() {
   URL.revokeObjectURL(url);
 }
 
+document.getElementById('monthsFold').addEventListener('toggle', function () { if (this.open) render(); });
+
 // Le lien de la page reflète toujours prix, mois et usage
 // Mois en absolu (AAAA-MM), pour qu'un lien partagé garde le même mois plus tard
 function saleMonth(m){ var i = 10 + SHIFT + m; return (2026 + Math.floor(i / 12)) + '-' + ('0' + (i % 12 + 1)).slice(-2); }
@@ -659,6 +837,7 @@ function currentUrl() {
   url.searchParams.set('delai', state.delay);
   url.searchParams.set('agence', state.agence);
   url.searchParams.set('usage', state.scenario === 'habite' ? 'habite' : 'loue');
+  if (state.tab === 'louer') url.searchParams.set('onglet', 'louer'); else url.searchParams.delete('onglet');
   return url.toString();
 }
 function syncUrl() { try { history.replaceState(null, '', currentUrl()); } catch (e) {} }
@@ -672,6 +851,7 @@ function copyLink() {
 
 (function () {
   var q = new URLSearchParams(location.search);
+  if (q.get('onglet') === 'louer') state.tab = 'louer';
   var pr = Number(q.get('prix')), mo = null;
   var vm = /^(\d{4})-(\d{2})$/.exec(q.get('vente') || '');
   if (vm) mo = (vm[1] - 2026) * 12 + (vm[2] - 11) - SHIFT;
@@ -682,7 +862,174 @@ function copyLink() {
   var dl = q.get('delai'); if (dl !== null && [0, 2, 3, 4, 5, 6].indexOf(+dl) >= 0) state.delay = +dl;
   var ag = q.get('agence'); if (ag !== null && [0, 3, 4, 4.5, 5, 6].indexOf(+ag) >= 0) state.agence = +ag;
 })();
+// ===== Onglet « Louer » =====
+var renderLouer = (function () {
+// Loyers de référence et majorés (€/m² hors charges), 2 pièces, secteur 308, baux signés depuis le 01/06/2026
+var LOYERS = {
+  a: { nom: 'Avant 1946', vide: [20.6, 24.7], meuble: [22.5, 27.0] },
+  b: { nom: '1946 à 1970', vide: [19.0, 22.8], meuble: [20.8, 25.0] },
+  c: { nom: '1971 à 1990', vide: [16.2, 19.4], meuble: [17.7, 21.2] },
+  d: { nom: 'Après 1990', vide: [19.5, 23.4], meuble: [21.3, 25.6] }
+};
+var MENSUALITE = 1812.21;
+var MAX_ANS = Math.max(1, Math.min(5, Math.floor((CRD.length - 1 - SHIFT) / 12)));
+function crd(m){ return CRD[Math.min(CRD.length - 1, SHIFT + m)]; }
+
+// Frais : [clé, libellé, valeur, unité, réel ?, aide]
+var FEES = [
+  ['assPret', 'Assurance des prêts', 74.75, '€/mois', 1, 'Prélèvement Crédit Agricole actuel.'],
+  ['copro', 'Charges de copropriété', 2110, '€/an', 1, 'Réelles, cave comprise. Avec ascenseur et eau, sans électricité ni eau chaude.'],
+  ['nonRec', 'Part non payée par le locataire', 78, '%', 0, 'Prudent : le locataire ne paie que l’ascenseur, les compteurs et l’eau.'],
+  ['tf', 'Taxe foncière', 1081, '€/an', 1, 'Avis de taxe foncière 2025.'],
+  ['teom', 'Dont ordures ménagères', 170, '€/an', 1, 'Avis 2025. Remboursées par le locataire.'],
+  ['pno', 'Assurance propriétaire', 150, '€/an', 0, 'Assurance « non occupant ».'],
+  ['entretien', 'Entretien et réparations', 600, '€/an', 0, 'Chauffe-eau, plomberie, peinture…'],
+  ['vacance', 'Mois sans locataire', 0.5, 'mois/an', 0, 'Moyenne entre deux locataires.'],
+  ['cfe', 'CFE (si meublé)', 200, '€/an', 0, 'Impôt local des loueurs en meublé.'],
+  ['compta', 'Comptable (meublé au réel)', 500, '€/an', 0, 'Compté seulement dans ce régime.'],
+  ['depart', 'Diagnostics et mise en location', 950, '€ une fois', 0, 'Environ 250 € + 700 € d’agence.'],
+  ['meubles', 'Meubles (si meublé)', 4000, '€ une fois', 0, 'Literie, cuisine équipée, etc.'],
+  ['futur', 'Votre futur logement', 0, '€/mois', 0, 'En attente : loyer ou crédit.']
+];
+var KEY = 'leducq-location';
+function defaults(){ var s = { mode: 'vide', epoque: 'a', loyer: null, gestion: 0, tmi: 30, ans: Math.min(3, MAX_ANS), evo: 0 }; FEES.forEach(function (f) { s[f[0]] = f[2]; }); return s; }
+var st = defaults();
+try { var saved = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.keys(st).forEach(function (k) { if (k in saved) st[k] = saved[k]; }); } catch (e) {}
+st.ans = Math.min(st.ans, MAX_ANS);
+
+var $ = function (id) { return document.getElementById(id); };
+function eur(n){ var r = Math.round(n); return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('fr-FR') + '\u00a0€'; }
+function sig(n){ var r = Math.round(n); return (r > 0 ? '+' : '') + eur(r); }
+function num(t){ var v = parseFloat(String(t).replace(/[\s\u00a0\u202f€]/g, '').replace(',', '.')); return isFinite(v) && v >= 0 ? v : null; }
+function cap(mode){ return Math.floor(LOYERS[st.epoque][mode][1] * SURFACE); }
+function ref(mode){ return Math.round(LOYERS[st.epoque][mode][0] * SURFACE); }
+// Sans saisie, le loyer suit le maximum légal du type de location
+function loyer(mode){ return st.loyer === null ? cap(mode) : st.loyer; }
+
+// Calcul annuel d'un régime. y = année de location (0 = première), pour les intérêts du prêt
+function calc(mode, reel, y){
+  var R = loyer(mode) * Math.max(0, 12 - st.vacance), meuble = mode === 'meuble';
+  var capital = crd(12 * y) - crd(12 * (y + 1)), interets = MENSUALITE * 12 - capital;
+  var f = {
+    gestion: R * st.gestion / 100,
+    copro: st.copro * st.nonRec / 100,
+    tf: Math.max(0, st.tf - st.teom),
+    pno: st.pno, entretien: st.entretien,
+    cfe: meuble ? st.cfe : 0,
+    compta: meuble && reel ? st.compta : 0
+  };
+  var charges = 0; Object.keys(f).forEach(function (k) { charges += f[k]; });
+  var ps = meuble ? 0.186 : 0.172, base, amort = 0;
+  if (reel) {
+    base = Math.max(0, R - charges - interets - st.assPret * 12);
+    if (meuble) { // bâti = 85 % du prix ; l'amortissement ne peut pas créer de déficit
+      amort = Math.min(base, Math.min(10000, state.price * 0.85 * 0.025) + st.meubles / 7);
+      base -= amort;
+    }
+  } else base = R * (meuble ? 0.5 : 0.7);
+  var impot = base * (st.tmi / 100 + ps);
+  return { mode: mode, reel: reel, R: R, f: f, charges: charges, impot: impot, amort: amort, capital: capital, interets: interets,
+    ok: reel || meuble || R <= 15000, cash: R - charges - impot - MENSUALITE * 12 - st.assPret * 12 };
+}
+function best(mode, y){ var a = calc(mode, false, y), b = calc(mode, true, y); return a.ok && a.cash >= b.cash ? a : b; }
+function rows(el, list){ $(el).innerHTML = list.map(function (l) { return '<div' + (l[2] ? ' class="tot"' : '') + '><span>' + l[0] + '</span><b' + (l[3] ? ' style="color:var(--' + l[3] + ')"' : '') + '>' + l[1] + '</b></div>'; }).join(''); }
+
+function render(){
+  var c = best(st.mode, 0), m = c.cash / 12, L = loyer(st.mode), max = cap(st.mode);
+  document.querySelectorAll('#louer [data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === st.mode); });
+  ['epoque', 'gestion', 'tmi', 'ans', 'evo'].forEach(function (k) { $(k).value = st[k]; });
+  if (document.activeElement !== $('loyer')) $('loyer').value = eur(L);
+  if (document.activeElement !== $('prix')) $('prix').value = eur(state.price);
+  var over = L > max;
+  $('loyerNote').textContent = over ? 'Au-dessus du maximum légal de ' + eur(max) + ' : le locataire peut demander la baisse.' : 'Loyer courant : ' + eur(ref(st.mode)) + '. Maximum légal : ' + eur(max) + '.';
+  $('loyerNote').style.color = over ? 'var(--zero)' : 'var(--muted)';
+
+  $('hIntro').textContent = 'Loué ' + (st.mode === 'vide' ? 'vide' : 'meublé') + ' ' + eur(L) + ' : ' + (m < 0 ? 'à payer de votre poche chaque mois' : 'il reste chaque mois');
+  $('hBig').textContent = eur(Math.abs(m)); $('hBig').style.color = m < 0 ? 'var(--zero)' : 'var(--ok)';
+  $('hNote').textContent = 'En moyenne, la première année.' + (st.futur ? ' Avec votre futur logement, il faut sortir ' + eur(st.futur - m) + ' par mois.' : ' Votre futur logement n’est pas compté.');
+
+  var start = st.depart + (st.mode === 'meuble' ? st.meubles : 0);
+  rows('cash', [['Loyer reçu (' + String(12 - st.vacance).replace('.', ',') + ' mois sur 12)', eur(c.R / 12)],
+    ['Banque : prêts et assurance', eur(-MENSUALITE - st.assPret)],
+    ['Frais : taxe, copropriété, entretien', eur(-c.charges / 12)],
+    ['Impôt sur les loyers', eur(-c.impot / 12)]]);
+
+  // Vide et meublé, chacun avec son régime fiscal le plus avantageux
+  var pair = [best('vide', 0), best('meuble', 0)], top = pair[0].cash >= pair[1].cash ? pair[0] : pair[1];
+  $('regimes').innerHTML = pair.map(function (x) {
+    return '<tr' + (x === top ? ' class="best"' : '') + '><td><strong>' + (x.mode === 'vide' ? 'Vide' : 'Meublé') + '</strong><br><span class="muted tiny">' + (x.reel ? 'impôt au réel' : 'impôt au forfait') + ' : ' + eur(x.impot) + ' par an</span></td><td>' + eur(loyer(x.mode)) + '</td><td>' +
+      eur(st.depart + (x.mode === 'meuble' ? st.meubles : 0)) + '</td><td><b>' + eur(x.cash / 12) + '</b></td></tr>';
+  }).join('');
+
+  // Louer puis vendre
+  var N = +st.ans, cum = 0, am = 0;
+  for (var y = 0; y < N; y++) { var k = best(st.mode, y); cum += k.cash; am += k.amort; }
+  var now = state.price - crd(0), P = state.price * Math.pow(1 + st.evo / 100, N);
+  var held = Math.floor((69 + SHIFT + 12 * N) / 12), n = Math.max(0, held - 5);
+  var tax = Math.max(0, P - (COST - am)) * (0.19 * (1 - 0.06 * n) + 0.172 * (1 - 0.0165 * n));
+  var later = P - crd(12 * N) - tax + cum - start, d = later - now, an = N + (N > 1 ? ' ans' : ' an');
+  rows('sale', [['Vendre aujourd’hui : reste après prêt', eur(now), 0], ['Prix de vente dans ' + an, eur(P)], ['Prêt restant à cette date', eur(-crd(12 * N))],
+    ['Impôt sur la plus-value', eur(-tax)], [cum < 0 ? 'Argent sorti pendant la location' : 'Argent gagné pendant la location', eur(cum)], ['Frais de départ', eur(-start)],
+    ['Louer ' + an + ' puis vendre', eur(later), 1]]);
+  $('cmp').textContent = Math.abs(d) < 500 ? 'Les deux choix se valent.' : 'Louer ' + an + ' puis vendre ' + (d > 0 ? 'rapporte ' : 'coûte ') + eur(Math.abs(d)) + ' de plus que vendre aujourd’hui.';
+  $('cmpNote').textContent = cum - start < 0 ? 'Il faut avancer ' + eur(start - cum) + ' de votre poche pendant la location.' : '';
+  $('cmp').style.color = d < -500 ? 'var(--zero)' : 'var(--ok)';
+  // Ne garder que ce qui a été modifié, pour que les nouvelles valeurs de départ s'appliquent
+  var base = defaults(), diff = {};
+  Object.keys(base).forEach(function (k) { if (st[k] !== base[k]) diff[k] = st[k]; });
+  try { localStorage.setItem(KEY, JSON.stringify(diff)); } catch (e) {}
+}
+
+// Champs
+$('epoque').innerHTML = Object.keys(LOYERS).map(function (k) { return '<option value="' + k + '">' + LOYERS[k].nom + '</option>'; }).join('');
+for (var a = 1; a <= MAX_ANS; a++) $('ans').insertAdjacentHTML('beforeend', '<option value="' + a + '">' + a + (a > 1 ? ' ans' : ' an') + '</option>');
+$('fees').innerHTML = FEES.map(function (f) {
+  return '<div><label class="label" for="f-' + f[0] + '">' + f[1] + (f[4] ? '' : ' <span class="tag">' + (f[0] === 'futur' ? 'en attente' : 'estimé') + '</span>') + '</label><div style="display:flex; align-items:center; gap:8px"><input class="field" style="min-width:0" id="f-' + f[0] + '" data-fee="' + f[0] + '" inputmode="decimal" autocomplete="off"><span class="muted small" style="white-space:nowrap">' + f[3] + '</span></div><p class="muted tiny">' + f[5] + '</p></div>';
+}).join('');
+function fillFees(){ document.querySelectorAll('[data-fee]').forEach(function (i) { i.value = String(st[i.dataset.fee]).replace('.', ','); }); }
+fillFees();
+document.querySelectorAll('[data-fee]').forEach(function (i) {
+  i.addEventListener('input', function () {
+    var v = num(i.value), k = i.dataset.fee; if (v === null) return;
+    st[k] = k === 'nonRec' ? Math.min(100, v) : k === 'vacance' ? Math.min(12, v) : v; render();
+  });
+  i.addEventListener('blur', fillFees);
+});
+document.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { st.mode = b.dataset.mode; render(); }); });
+$('epoque').addEventListener('change', function () { st.epoque = this.value; render(); });
+['gestion', 'tmi', 'ans', 'evo'].forEach(function (k) { $(k).addEventListener('change', function () { st[k] = +this.value; render(); }); });
+[['loyer', 100], ['prix', 100000]].forEach(function (x) {
+  var el = $(x[0]);
+  el.addEventListener('input', function () { var v = num(el.value); if (v === null || v < x[1]) return; if (x[0] === 'prix') { if (v <= 900000) setPrice(v); } else { st.loyer = Math.round(v); render(); } });
+  el.addEventListener('focus', function () { el.value = x[0] === 'loyer' ? loyer(st.mode) : state.price; el.select(); });
+  el.addEventListener('blur', render);
+  el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
+});
+$('toMax').addEventListener('click', function () { st.loyer = null; render(); });
+$('reset').addEventListener('click', function () { st = defaults(); fillFees(); render(); });
 render();
+return render;
+})();
+
+// Changement d'onglet (clic ou flèches du clavier)
+function showTab(name) {
+  state.tab = name;
+  [['vendre', 'tabVendre'], ['louer', 'tabLouer']].forEach(function (t) {
+    var on = t[0] === name, b = document.getElementById(t[1]);
+    document.getElementById(t[0]).hidden = !on;
+    b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+  });
+  render();
+}
+['vendre', 'louer'].forEach(function (name, i, all) {
+  var b = document.getElementById(i ? 'tabLouer' : 'tabVendre');
+  b.addEventListener('click', function () { showTab(name); });
+  b.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    showTab(all[1 - i]); document.getElementById(i ? 'tabVendre' : 'tabLouer').focus();
+  });
+});
+showTab(state.tab);
 </script>
 </body>
 </html>
