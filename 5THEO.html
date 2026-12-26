@@ -515,12 +515,18 @@ h2 + .fold{margin-top:0}
         <p class="muted small" id="nextNote" style="margin-top:4px"></p>
       </div>
       <div class="fees">
-        <div><label class="label" for="lieu">Où (appartement récent)</label><select class="sel" id="lieu"><option value="pantin">Pantin</option><option value="pelleport">Pelleport, Paris 20e</option></select></div>
-        <div><label class="label" for="taille">Taille</label><select class="sel" id="taille"><option value="2">2 pièces, 45 m²</option><option value="3">3 pièces, 62 m²</option></select></div>
+        <div><label class="label" for="lieu">Où</label><select class="sel" id="lieu"></select></div>
+        <div><label class="label" for="age">Époque de l’immeuble</label><select class="sel" id="age"></select></div>
+        <div><label class="label" for="taille">Taille</label><select class="sel" id="taille"><option value="2">2 pièces</option><option value="3">3 pièces</option><option value="4">4 pièces</option></select></div>
+        <div><label class="label" for="surf">Surface (m²)</label><input class="field" id="surf" inputmode="numeric" autocomplete="off"></div>
         <div><label class="label" for="futur">Loyer charges comprises <span class="tag" id="futurTag">estimé</span></label><input class="field" id="futur" inputmode="numeric" autocomplete="off"></div>
       </div>
       <div class="next" id="next"></div>
     </div>
+    <div class="panel scroll"><table>
+      <thead><tr><th scope="col" id="zTitle">Secteur</th><th scope="col">Loyer charges comprises</th><th scope="col">En tout par mois</th></tr></thead>
+      <tbody id="zones"></tbody></table></div>
+    <p class="muted small" id="zNote"></p>
   </section>
 
   <section>
@@ -553,7 +559,7 @@ h2 + .fold{margin-top:0}
 
   <footer>
     <details class="fold"><summary>Sources et hypothèses</summary>
-    Loyers : arrêté préfectoral IDF-2026-04-28-00032, Est Ensemble, secteur 308, 2 pièces. L’encadrement est prolongé jusqu’en novembre 2028. Un complément de loyer n’est possible que pour des caractéristiques exceptionnelles. Prêt : tableaux Crédit Agricole du 09/11/2026. Copropriété : charges réelles de l’exercice affichées par le syndic, cave comprise (1 734 € appelés). Impôts : prélèvements sociaux de 17,2 % en location vide et 18,6 % en meublé ; amortissement du meublé limité à 2,5 % et 10 000 € par an, selon le budget 2027 dont la publication reste à vérifier. L’avantage fiscal d’un éventuel déficit n’est pas compté. Prochain logement : loyers estimés en décembre 2026 d’après les plafonds légaux et des annonces, charges comprises, hors assurance, dépôt de garantie et déménagement. Estimations à faire confirmer par un comptable ou un notaire.
+    Loyers : arrêté préfectoral IDF-2026-04-28-00032, Est Ensemble, secteur 308, 2 pièces. L’encadrement est prolongé jusqu’en novembre 2028. Un complément de loyer n’est possible que pour des caractéristiques exceptionnelles. Prêt : tableaux Crédit Agricole du 09/11/2026. Copropriété : charges réelles de l’exercice affichées par le syndic, cave comprise (1 734 € appelés). Impôts : prélèvements sociaux de 17,2 % en location vide et 18,6 % en meublé ; amortissement du meublé limité à 2,5 % et 10 000 € par an, selon le budget 2027 dont la publication reste à vérifier. L’avantage fiscal d’un éventuel déficit n’est pas compté. Prochain logement : loyers maximums des arrêtés 2026 de Paris (n° 2026-06-12-00003) et d’Est Ensemble, location vide, hors assurance, dépôt de garantie et déménagement. Montreuil a deux secteurs : le plus cher est retenu. Estimations à faire confirmer par un comptable ou un notaire.
     </details>
   </footer>
   </div>
@@ -938,13 +944,27 @@ var FEES = [
   ['meubles', 'Meubles (si meublé)', 4000, '€ une fois', 0, 'Literie, cuisine équipée, etc.']
 ];
 var KEY = 'leducq-location', why = null; // why = poste dont l'explication est ouverte
-// Loyers estimés, appartement récent loué vide, charges comprises (plafonds légaux et annonces, déc. 2026)
-var NEUF = { pantin: { 2: 1150, 3: 1400 }, pelleport: { 2: 1320, 3: 1700 } };
-function futur(){ return st.futur === null ? NEUF[st.lieu][st.taille] : st.futur; }
-function defaults(){ var s = { mode: 'vide', epoque: 'a', loyer: null, gestion: 0, tmi: 30, ans: Math.min(3, MAX_ANS), evo: 0, lieu: 'pantin', taille: 3, futur: null }; FEES.forEach(function (f) { s[f[0]] = f[2]; }); return s; }
+// Prochain logement : [référence, maximum] en €/m² hors charges, loué vide, baux 2026.
+// Clés : nombre de pièces ; colonnes : avant 1946, 1946-1970, 1971-1990, après 1990
+var S11 = { 2: [[27.3, 32.8], [26.3, 31.6], [26.0, 31.2], [24.3, 29.2]], 3: [[25.8, 31.0], [21.6, 25.9], [20.9, 25.1], [23.9, 28.7]], 4: [[24.0, 28.8], [24.1, 28.9], [21.4, 25.7], [21.1, 25.3]] };
+var S13 = { 2: [[24.9, 29.9], [21.8, 26.2], [21.0, 25.2], [23.0, 27.6]], 3: [[22.7, 27.2], [19.2, 23.0], [16.7, 20.0], [20.8, 25.0]], 4: [[21.4, 25.7], [17.5, 21.0], [15.1, 18.1], [20.1, 24.1]] };
+var S14 = { 2: [[25.5, 30.6], [23.3, 28.0], [23.1, 27.7], [25.5, 30.6]], 3: [[23.4, 28.1], [21.3, 25.6], [21.7, 26.0], [22.5, 27.0]], 4: [[21.1, 25.3], [20.2, 24.2], [18.1, 21.7], [22.5, 27.0]] };
+var ZONES = {
+  pantin: ['Pantin', 'Pantin', { 2: [[20.6, 24.7], [19.0, 22.8], [16.2, 19.4], [19.5, 23.4]], 3: [[19.0, 22.8], [15.2, 18.2], [15.0, 18.0], [17.6, 21.1]], 4: [[16.1, 19.3], [10.3, 12.4], [12.9, 15.5], [16.7, 20.0]] }],
+  montreuil: ['Montreuil', 'Montreuil', { 2: [[20.6, 24.7], [19.0, 22.8], [18.9, 22.7], [20.3, 24.4]], 3: [[19.0, 22.8], [16.0, 19.2], [15.4, 18.5], [18.5, 22.2]], 4: [[18.3, 22.0], [14.2, 17.0], [14.9, 17.9], [17.7, 21.2]] }], // le plus cher des secteurs 307 et 308
+  villette: ['Paris 19e', 'Villette', S13], flandre: ['Paris 19e', 'Pont-de-Flandre', S13], amerique: ['Paris 19e', 'Amérique, Buttes', S13], combat: ['Paris 19e', 'Combat', S14],
+  belleville: ['Paris 20e', 'Belleville', S11], fargeau: ['Paris 20e', 'Pelleport, Saint-Fargeau', S13], lachaise: ['Paris 20e', 'Père-Lachaise', S14], charonne: ['Paris 20e', 'Charonne', S13]
+};
+var EPOQUES = ['Avant 1946', '1946 à 1970', '1971 à 1990', 'Après 1990'], TAILLES = { 2: 45, 3: 62, 4: 80 }, CHARGES_M2 = 2.5;
+function surf(){ return st.surf === null ? TAILLES[st.taille] : st.surf; }
+// Loyer charges comprises d'une zone ; n = 1 pour le maximum légal, 0 pour le loyer de référence
+function loyerZone(z, n){ return Math.round((ZONES[z][2][st.taille][st.age][n] + CHARGES_M2) * surf() / 10) * 10; }
+function futur(){ return st.futur === null ? loyerZone(st.lieu, 1) : st.futur; }
+function defaults(){ var s = { mode: 'vide', epoque: 'a', loyer: null, gestion: 0, tmi: 30, ans: Math.min(3, MAX_ANS), evo: 0, lieu: 'pantin', taille: 3, age: 3, surf: null, futur: null }; FEES.forEach(function (f) { s[f[0]] = f[2]; }); return s; }
 var st = defaults();
 try { var saved = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.keys(st).forEach(function (k) { if (k in saved) st[k] = saved[k]; }); } catch (e) {}
 st.ans = Math.min(st.ans, MAX_ANS);
+if (!ZONES[st.lieu]) st.lieu = 'fargeau';
 
 var $ = function (id) { return document.getElementById(id); };
 function eur(n){ var r = Math.round(n); return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('fr-FR') + '\u00a0€'; }
@@ -1035,7 +1055,8 @@ function render(){
 
   // Prochain logement : aujourd'hui, Leducq loué, Leducq vendu
   var F = futur(), today = MENSUALITE + st.assPret + (st.tf + st.copro) / 12, total = F - m, gap = total - today;
-  ['lieu', 'taille'].forEach(function (k) { $(k).value = st[k]; });
+  ['lieu', 'taille', 'age'].forEach(function (k) { $(k).value = st[k]; });
+  if (document.activeElement !== $('surf')) $('surf').value = surf();
   if (document.activeElement !== $('futur')) $('futur').value = eur(F);
   $('futurTag').textContent = st.futur === null ? 'estimé' : 'votre montant';
   $('nextBig').textContent = 'En louant Leducq ' + (st.mode === 'vide' ? 'vide' : 'meublé') + ', il faudrait ' + eur(total) + ' par mois en tout.';
@@ -1050,6 +1071,16 @@ function render(){
     return '<div><h3><span>' + g[0] + '</span><span>' + eur(g[1]) + '</span></h3><div class="bar" aria-hidden="true">' + ps.map(function (p) { return '<i style="width:' + (p[1] / top3 * 100).toFixed(2) + '%; background:' + p[2] + '" title="' + p[0] + ' : ' + eur(p[1]) + '"></i>'; }).join('') +
       '</div><p>' + ps.map(function (p) { return '<span class="key" aria-hidden="true" style="background:' + p[2] + '"></span>' + p[0] + (ps.length > 1 ? ' ' + eur(p[1]) : ''); }).join(' &nbsp; ') + '</p></div>';
   }).join('');
+
+  // Comparaison des secteurs, même taille et même époque
+  var villes = {}, span = function (a, b) { return a === b ? eur(a) : eur(a).replace('\u00a0€', '') + ' à ' + eur(b); };
+  Object.keys(ZONES).forEach(function (z) { (villes[ZONES[z][0]] = villes[ZONES[z][0]] || []).push(loyerZone(z, 1)); });
+  $('zTitle').textContent = st.taille + ' pièces, ' + surf() + ' m², ' + EPOQUES[st.age].toLowerCase();
+  $('zones').innerHTML = Object.keys(villes).map(function (v) {
+    var lo = Math.min.apply(null, villes[v]), hi = Math.max.apply(null, villes[v]);
+    return '<tr' + (ZONES[st.lieu][0] === v ? ' class="best"' : '') + '><td><strong>' + v + '</strong></td><td>' + span(lo, hi) + '</td><td><b>' + span(Math.round(lo - m), Math.round(hi - m)) + '</b></td></tr>';
+  }).join('');
+  $('zNote').textContent = 'Loyers au maximum légal 2026, avec environ 2,50 € de charges par m². Un logement au loyer courant à ' + ZONES[st.lieu][1] + ' serait vers ' + eur(loyerZone(st.lieu, 0)) + '. Une grande terrasse ou une vue rare peuvent justifier un complément de loyer.';
 
   // Louer puis vendre
   var N = +st.ans, cum = 0, am = 0;
@@ -1087,8 +1118,14 @@ document.querySelectorAll('[data-fee]').forEach(function (i) {
 });
 document.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { st.mode = b.dataset.mode; render(); }); });
 $('epoque').addEventListener('change', function () { st.epoque = this.value; render(); });
-// Changer de lieu ou de taille remet le loyer estimé
-['lieu', 'taille'].forEach(function (k) { $(k).addEventListener('change', function () { st[k] = k === 'taille' ? +this.value : this.value; st.futur = null; render(); }); });
+var groups = {};
+Object.keys(ZONES).forEach(function (z) { var g = ZONES[z][0]; groups[g] = (groups[g] || '') + '<option value="' + z + '">' + (g === ZONES[z][1] ? g : g + ', ' + ZONES[z][1]) + '</option>'; });
+$('lieu').innerHTML = Object.keys(groups).map(function (g) { return groups[g]; }).join('');
+$('age').innerHTML = EPOQUES.map(function (e, n) { return '<option value="' + n + '">' + e + '</option>'; }).join('');
+// Changer un critère remet le loyer estimé
+['lieu', 'taille', 'age'].forEach(function (k) { $(k).addEventListener('change', function () { st[k] = k === 'lieu' ? this.value : +this.value; if (k === 'taille') st.surf = null; st.futur = null; render(); }); });
+$('surf').addEventListener('input', function () { var v = num(this.value); if (v !== null && v >= 9 && v <= 300) { st.surf = v; st.futur = null; render(); } });
+$('surf').addEventListener('blur', render);
 ['gestion', 'tmi', 'ans', 'evo'].forEach(function (k) { $(k).addEventListener('change', function () { st[k] = +this.value; render(); }); });
 [['loyer', 100], ['futur', 100], ['prix', 100000]].forEach(function (x) {
   var el = $(x[0]);
